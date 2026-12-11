@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
 
   <!-- Add your libraries' stylesheet links here -->
-
+  <script src="node_modules/chart.js/dist/chart.umd.min.js"></script>
   <!-- Your own styles stay last -->
   <link rel="stylesheet" href="css/style.css">
+  <link href="node_modules/hover.css/css/hover.css" rel="stylesheet" media="all">
 </head>
 <body>
 
@@ -24,9 +25,9 @@
       </h1>
 
       <p class="lead mb-4">Local food, makers and music on the waterfront, 6 pm to midnight.</p>
-
-      <a href="#" class="btn btn-warning btn-lg me-2">See the vendors</a>
-      <a href="#" class="btn btn-outline-light btn-lg">Plan your visit</a>
+      <!--Hover float buttons-->
+      <a href="#" class="hvr-float btn btn-warning btn-lg me-2">See the vendors</a>
+      <a href="#" class="hvr-float btn btn-outline-light btn-lg">Plan your visit</a>
     </div>
   </header>
 
@@ -37,7 +38,7 @@
 
         <div class="row g-4">
           <div class="col-md-4">
-            <article class="card h-100 text-center">
+            <article class="hvr-grow card h-100 text-center">
               <div class="card-body p-4">
                 <h3 class="h5">Street food</h3>
                 <p class="mb-0">Over 30 vendors serving dumplings, tacos, bannock, gelato and more.</p>
@@ -45,7 +46,7 @@
             </article>
           </div>
           <div class="col-md-4">
-            <article class="card h-100 text-center">
+            <article class="hvr-gorw card h-100 text-center">
               <div class="card-body p-4">
                 <h3 class="h5">Local makers</h3>
                 <p class="mb-0">Prints, ceramics, candles and clothing from artists across the region.</p>
@@ -53,7 +54,7 @@
             </article>
           </div>
           <div class="col-md-4">
-            <article class="card h-100 text-center">
+            <article class="hvr-grow card h-100 text-center">
               <div class="card-body p-4">
                 <h3 class="h5">Live music</h3>
                 <p class="mb-0">Two stages with local bands and DJs from 7 pm until close.</p>
@@ -61,6 +62,12 @@
             </article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <canvas id="myChart"></canvas>
       </div>
     </section>
 
@@ -91,10 +98,33 @@
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
+  
   <!-- Add your libraries' scripts here -->
-
+  
   <!-- Add any setup code your libraries need here, after their scripts -->
+ 
+  <!-- Chart -->
+  <script>
+    const ctx = document.getElementById('myChart');
 
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['12 AM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM'],
+        datasets: [{
+          label: '# of Votes',
+          data: [12, 19, 3, 5, 2, 3],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
 </body>
 </html>
